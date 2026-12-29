@@ -1,0 +1,31 @@
+{
+  "execution_status": "blocked_before_parsing",
+  "cause": "Git Bash MSYS named-object creation denied by sandbox",
+  "attempts": [
+    {
+      "script": "deploy-approved.sh",
+      "exit_code": -1073741502,
+      "output": "      0 [main] bash (18396) C:\\Users\\IT\\AppData\\Local\\Programs\\Git\\bin\\..\\usr\\bin\\bash.exe: *** fatal error - NtCreateDirectoryObject(\\BaseNamedObjects\\msys-2.0S5-3d996771953e32d7): 0xC0000022"
+    },
+    {
+      "script": "deploy.sh",
+      "exit_code": -1073741502,
+      "output": "      0 [main] bash (32696) C:\\Users\\IT\\AppData\\Local\\Programs\\Git\\bin\\..\\usr\\bin\\bash.exe: *** fatal error - NtCreateDirectoryObject(\\BaseNamedObjects\\msys-2.0S5-3d996771953e32d7): 0xC0000022"
+    },
+    {
+      "script": "package-model.sh",
+      "exit_code": -1073741502,
+      "output": "      1 [main] bash (24792) C:\\Users\\IT\\AppData\\Local\\Programs\\Git\\bin\\..\\usr\\bin\\bash.exe: *** fatal error - NtCreateDirectoryObject(\\BaseNamedObjects\\msys-2.0S5-3d996771953e32d7): 0xC0000022"
+    },
+    {
+      "script": "setup-github-iam.sh",
+      "exit_code": -1073741502,
+      "output": "      1 [main] bash (14768) C:\\Users\\IT\\AppData\\Local\\Programs\\Git\\bin\\..\\usr\\bin\\bash.exe: *** fatal error - NtCreateDirectoryObject(\\BaseNamedObjects\\msys-2.0S5-3d996771953e32d7): 0xC0000022"
+    },
+    {
+      "script": "smoke-containers.sh",
+      "exit_code": -1073741502,
+      "output": "      0 [main] bash (9876) C:\\Users\\IT\\AppData\\Local\\Programs\\Git\\bin\\..\\usr\\bin\\bash.exe: *** fatal error - NtCreateDirectoryObject(\\BaseNamedObjects\\msys-2.0S5-3d996771953e32d7): 0xC0000022"
+    }
+  ]
+}

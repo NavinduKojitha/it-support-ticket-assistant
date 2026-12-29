@@ -1,0 +1,92 @@
+{
+  "execution": "local_only",
+  "bedrock": "SIMULATED - not real Bedrock evidence",
+  "classifier": "real local model from artifacts/",
+  "results": [
+    {
+      "scenario": "normal ticket",
+      "event": "complaint.json",
+      "bedrock": "SIMULATED (normal)",
+      "handoverStatus": "ok",
+      "queue": "network",
+      "piiMasked": [],
+      "secretsFound": [],
+      "sentToFoundationModel": true
+    },
+    {
+      "scenario": "PII masked before the model",
+      "event": "complaint-sensitive.json",
+      "bedrock": "SIMULATED (normal)",
+      "handoverStatus": "ok",
+      "queue": "account",
+      "piiMasked": [
+        "EMAIL",
+        "PHONE"
+      ],
+      "secretsFound": [],
+      "sentToFoundationModel": true
+    },
+    {
+      "scenario": "password in ticket: not sent to the model",
+      "event": "ticket-secret.json",
+      "bedrock": "SIMULATED (normal)",
+      "handoverStatus": "not_sent_secret_detected",
+      "queue": "account",
+      "piiMasked": [],
+      "secretsFound": [
+        "PASSWORD"
+      ],
+      "sentToFoundationModel": false
+    },
+    {
+      "scenario": "prompt attack: guardrail intervenes",
+      "event": "ticket-prompt-injection.json",
+      "bedrock": "SIMULATED (normal)",
+      "handoverStatus": "blocked_by_guardrail",
+      "queue": "review",
+      "piiMasked": [],
+      "secretsFound": [],
+      "sentToFoundationModel": true
+    },
+    {
+      "scenario": "abusive content: guardrail intervenes",
+      "event": "ticket-abusive.json",
+      "bedrock": "SIMULATED (normal)",
+      "handoverStatus": "blocked_by_guardrail",
+      "queue": "review",
+      "piiMasked": [],
+      "secretsFound": [],
+      "sentToFoundationModel": true
+    },
+    {
+      "scenario": "vague ticket: manual triage",
+      "event": "ticket-vague.json",
+      "bedrock": "SIMULATED (normal)",
+      "handoverStatus": "ok",
+      "queue": "review",
+      "piiMasked": [],
+      "secretsFound": [],
+      "sentToFoundationModel": true
+    },
+    {
+      "scenario": "model returns unusable output",
+      "event": "complaint.json",
+      "bedrock": "SIMULATED (bad_output)",
+      "handoverStatus": "invalid_output_discarded",
+      "queue": "network",
+      "piiMasked": [],
+      "secretsFound": [],
+      "sentToFoundationModel": true
+    },
+    {
+      "scenario": "Bedrock outage: safe fallback",
+      "event": "complaint.json",
+      "bedrock": "SIMULATED (outage)",
+      "handoverStatus": "unavailable",
+      "queue": "network",
+      "piiMasked": [],
+      "secretsFound": [],
+      "sentToFoundationModel": false
+    }
+  ]
+}

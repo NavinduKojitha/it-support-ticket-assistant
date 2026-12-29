@@ -1,0 +1,55 @@
+{
+  "shell_files_lf": [
+    "scripts/deploy-approved.sh",
+    "scripts/deploy.sh",
+    "scripts/package-model.sh",
+    "scripts/setup-github-iam.sh",
+    "scripts/smoke-containers.sh"
+  ],
+  "python_sources_lf": true,
+  "gitattributes_added": true,
+  "routing_floor": 0.4,
+  "selected_threshold": 0.4,
+  "validation_recommendation_coverage": 0.5,
+  "manual_triage_examples": [
+    {
+      "event_file": "complaint-ambiguous.json",
+      "message": "It is not working.",
+      "inference": {
+        "category": "hardware",
+        "score": 0.31246306890313147,
+        "modelVersion": "tickets-local-v2",
+        "routing": {
+          "simulatedAction": "manual_triage",
+          "queue": "review",
+          "modelVersion": "tickets-local-v2",
+          "staffConfirmationRequired": true,
+          "effectiveMinimumScore": 0.4
+        }
+      }
+    },
+    {
+      "event_file": "ticket-vague.json",
+      "message": "Help please",
+      "inference": {
+        "category": "account",
+        "score": 0.3778194299056436,
+        "modelVersion": "tickets-local-v2",
+        "routing": {
+          "simulatedAction": "manual_triage",
+          "queue": "review",
+          "modelVersion": "tickets-local-v2",
+          "staffConfirmationRequired": true,
+          "effectiveMinimumScore": 0.4
+        }
+      }
+    }
+  ],
+  "sensitive_event": {
+    "path": "events/complaint-sensitive.json",
+    "context": "IT account lockout",
+    "pii": "fabricated name and example.com email"
+  },
+  "real_test_partitions_unchanged": true,
+  "bash_syntax_status": "blocked before parsing by sandbox MSYS named-object access denial; not a syntax pass"
+}

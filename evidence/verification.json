@@ -1,0 +1,181 @@
+{
+  "prepared_date": "2026-12-07",
+  "scope": "stage_1_ml_workshop_adaptation",
+  "source_commits": {
+    "sagemaker": "5454c52523bef9d89b21fedf38b1a65a1022b791",
+    "bedrock_inspected_only": "74b0a0ea2fac41946e98e33c103652656b427cb9"
+  },
+  "checks": {
+    "python": "3.12.14",
+    "unittest_passed": 11,
+    "pip_check": "passed",
+    "python_compile": "passed",
+    "dataset_csvs_byte_identical": true,
+    "original_mit_license_preserved": true,
+    "real_test_metrics_computed_this_adaptation": false,
+    "local_failure_fixture_macro_recall": 0.25,
+    "local_failure_registration_callback_count": 0
+  },
+  "not_executed": [
+    "Docker builds and container smoke checks",
+    "Bash syntax checks (launcher access denied)",
+    "CloudFormation deployment",
+    "SageMaker pipeline",
+    "GitHub Actions",
+    "authenticated cloud inference",
+    "rollback",
+    "Bedrock integration"
+  ],
+  "changed_or_added_files": [
+    {
+      "path": ".dockerignore",
+      "status": "modified",
+      "sha256": "89048d62fba5dda9480d9aa99e396d2ab704062ec8f6297aa4857a3c7f4b0c4d"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "status": "modified",
+      "sha256": "97b1148116da1a579f3dba9163e6554585fce73f18cd2a4747eaa0e78bd28777"
+    },
+    {
+      "path": "data/tickets/README.txt",
+      "status": "added",
+      "sha256": "26ccf2ffe337664cd60d88ad58c15ec8739b9ee46897dca1751ca98fe0f15bf8"
+    },
+    {
+      "path": "data/tickets/test.csv",
+      "status": "added",
+      "sha256": "c13ffde9e009adce684e3e9cfd2e9f5c5ed401348bd11f6c1487f2b9f17fad3c"
+    },
+    {
+      "path": "data/tickets/train.csv",
+      "status": "added",
+      "sha256": "edc3fed093501cb901bb858a463f14173d1b79c4f08a5b9ca46082ce492d198e"
+    },
+    {
+      "path": "data/tickets/validation.csv",
+      "status": "added",
+      "sha256": "05777270bdc38aab88ab38b980d96c4199453ea89250623d56af82d2a50acb57"
+    },
+    {
+      "path": "Dockerfile",
+      "status": "modified",
+      "sha256": "dac555c8bec68f72ee963a2101e0415fc3a26192933a044c6ff0ca328bfde771"
+    },
+    {
+      "path": "docs/upstream-README.md",
+      "status": "added",
+      "sha256": "63eb8868eef08dfe0ca3f2dab2cdc3d492815aab16249f9f33e8a0df6913e287"
+    },
+    {
+      "path": "events/complaint.json",
+      "status": "modified",
+      "sha256": "97dfc4e2018b8708c3a19c882c73d603dd07796628f31d944beaeba3c89cdfd4"
+    },
+    {
+      "path": "events/insight-example.json",
+      "status": "modified",
+      "sha256": "f1484d1c5148353d62a07cb486477f61653f3d4faf8d90f54f0195447ebf6663"
+    },
+    {
+      "path": "PROVENANCE.md",
+      "status": "added",
+      "sha256": "f245050568b0ebd4a99322046b5137bb1f2ae10b8b0ac6cffaa81e800f01e7d6"
+    },
+    {
+      "path": "README.md",
+      "status": "modified",
+      "sha256": "c329a24a1867669c67e0996e57ab534a2855e7fb1dde53ef85059c43b44c8304"
+    },
+    {
+      "path": "requirements.txt",
+      "status": "modified",
+      "sha256": "5a7f8d9275d3d4b73d8e7e1e1ed9cb7f9dc8feb7baf72bd56f9fd26bc2644e2b"
+    },
+    {
+      "path": "scripts/deploy-approved.sh",
+      "status": "modified",
+      "sha256": "cc601077bf30530cf960ff58e039a2c541363c9c23d33dbe3b087729ffec61cf"
+    },
+    {
+      "path": "scripts/deploy.sh",
+      "status": "modified",
+      "sha256": "aac39ea3c2ae79b324f555365fadb0b80a20b056412b51f0b296e702a04d293e"
+    },
+    {
+      "path": "scripts/failure-demo.py",
+      "status": "added",
+      "sha256": "0c974a54c57c319115190a5cec36729fc7e86accda393fe0a4464c8efa553586"
+    },
+    {
+      "path": "scripts/invoke-with-guardrail.py",
+      "status": "modified",
+      "sha256": "f6612437b8ca34a86c7c2226295162508cd5793356a8bdbd19e5c44cbf199fca"
+    },
+    {
+      "path": "scripts/local-check.py",
+      "status": "added",
+      "sha256": "19017b3299b6c0e98f9c1e94157a5f0a94a833a8d94710abf16afe44b84ca008"
+    },
+    {
+      "path": "scripts/package-model.py",
+      "status": "added",
+      "sha256": "a087473b3022a167ef34458509cb5e6c5c61f9f1e0770d2097e971085ce45f7f"
+    },
+    {
+      "path": "scripts/package-model.sh",
+      "status": "modified",
+      "sha256": "02dc4f5743b3c257bfde88b518d064414058238c54b65ef5af94a2afee7397cd"
+    },
+    {
+      "path": "scripts/pipeline-definition.py",
+      "status": "modified",
+      "sha256": "fe5750a79783b8a61e29768a76f23594b9e657dd6b70cbe1edabc6e419f5c783"
+    },
+    {
+      "path": "scripts/setup-github-iam.sh",
+      "status": "modified",
+      "sha256": "4b69192cc108de2c731dcf4f9a63183d182f99cb217d807ee463e51577290592"
+    },
+    {
+      "path": "scripts/smoke-containers.sh",
+      "status": "modified",
+      "sha256": "0fe5beea35873d9003bd3f8071c79137c2b913858169bc7e529443bd6727f002"
+    },
+    {
+      "path": "src/action.py",
+      "status": "modified",
+      "sha256": "a53cc97dd7818d82b6054ea940f0447c6bf9a609bdf844662cabda6794305540"
+    },
+    {
+      "path": "src/dataset.py",
+      "status": "modified",
+      "sha256": "f58c157c8071cad3e871d5c8fbdfe4ba39218be3fede21b9dd40aba8dea2fc29"
+    },
+    {
+      "path": "src/evaluate.py",
+      "status": "modified",
+      "sha256": "bf95e878a886cc038ff9dd606d889538c48ebf8aa430076ca78041e88d1a800c"
+    },
+    {
+      "path": "src/quality_gate.py",
+      "status": "added",
+      "sha256": "3f5a8dfe818d5a688f5da20bfc52a865364abbee9b758ae7757f1963c6b599e4"
+    },
+    {
+      "path": "src/serve.py",
+      "status": "modified",
+      "sha256": "29e1119976b9ae93abfe05826b5f75234d864e0a6e118005d0aa323137664f7b"
+    },
+    {
+      "path": "src/train.py",
+      "status": "modified",
+      "sha256": "03084c8cc74b506a636eea9762c87187d18eedfb8ac3f46c524fa395b1a02497"
+    },
+    {
+      "path": "tests/test_contracts.py",
+      "status": "added",
+      "sha256": "424b1f35ae5b1e08c97348bdfe86767cf886824f1840c1921c7a1b57e633e2a0"
+    }
+  ]
+}

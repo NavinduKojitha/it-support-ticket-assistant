@@ -1,0 +1,16 @@
+{
+  "execution": "local_fixture_only",
+  "model_type": "DummyClassifier-most_frequent",
+  "real_held_out_test_evaluated": false,
+  "fixture_evaluation_count": 12,
+  "decision": {
+    "gate_passed": false,
+    "macro_recall": 0.25,
+    "minimum_macro_recall": 0.8,
+    "registration_eligible": false,
+    "registration_performed": false,
+    "next_step": "reject_without_registration"
+  },
+  "registration_callback_count": 0,
+  "cloud_registration_attempted": false
+}

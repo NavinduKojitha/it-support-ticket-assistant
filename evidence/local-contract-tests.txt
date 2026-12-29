@@ -1,0 +1,19 @@
+test_all_four_class_metrics_are_reported (test_contracts.Contracts.test_all_four_class_metrics_are_reported) ... ok
+test_bad_model_does_not_call_registration (test_contracts.Contracts.test_bad_model_does_not_call_registration) ... ok
+test_evaluation_rejects_development_data (test_contracts.Contracts.test_evaluation_rejects_development_data) ... ok
+test_gate_cli_returns_nonzero_for_failed_model (test_contracts.Contracts.test_gate_cli_returns_nonzero_for_failed_model) ... ok
+test_gate_passes_only_at_or_above_boundary (test_contracts.Contracts.test_gate_passes_only_at_or_above_boundary) ... ok
+test_gate_rejects_invalid_or_missing_metrics (test_contracts.Contracts.test_gate_rejects_invalid_or_missing_metrics) ... ok
+test_http_health_inference_and_input_rejection (test_contracts.Contracts.test_http_health_inference_and_input_rejection) ... ok
+test_inference_requires_human_confirmation (test_contracts.Contracts.test_inference_requires_human_confirmation) ... ok
+test_pipeline_channels_gate_and_approval (test_contracts.Contracts.test_pipeline_channels_gate_and_approval) ... ok
+test_policy_handles_ties_and_no_qualifying_threshold (test_contracts.Contracts.test_policy_handles_ties_and_no_qualifying_threshold) ... ok
+test_real_development_counts_and_overlap (test_contracts.Contracts.test_real_development_counts_and_overlap) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.057s
+
+OK
+{"status": 200, "method": "GET"}
+{"status": 200, "method": "POST"}
+{"status": 400, "method": "POST"}
