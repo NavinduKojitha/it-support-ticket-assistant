@@ -1,0 +1,113 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >
+  Amazon Bedrock guardrail for the IT support ticket assistant. Screens ticket
+  input and model output for personal data, credentials, harmful content and
+  prompt attacks. Adapted from the guardrail in
+  https://github.com/rav94/ai-signal-insight-action-workshop (MIT licence).
+
+Parameters:
+  PolicyRevision:
+    Type: String
+    Default: "1"
+    Description: Increase whenever the policy below changes, to publish a new version.
+
+Resources:
+  TicketGuardrail:
+    Type: AWS::Bedrock::Guardrail
+    Properties:
+      Name: !Sub "${AWS::StackName}-guardrail"
+      Description: IT ticket assistant - PII, credentials, harmful content and prompt attacks.
+      BlockedInputMessaging: This ticket cannot be summarised automatically because of the content safety policy.
+      BlockedOutputsMessaging: The automatic summary was withheld by the content safety policy.
+
+      ContentPolicyConfig:
+        FiltersConfig:
+          - Type: HATE
+            InputStrength: MEDIUM
+            OutputStrength: MEDIUM
+          - Type: INSULTS
+            InputStrength: MEDIUM
+            OutputStrength: MEDIUM
+          - Type: SEXUAL
+            InputStrength: HIGH
+            OutputStrength: HIGH
+          - Type: VIOLENCE
+            InputStrength: HIGH
+            OutputStrength: HIGH
+          - Type: MISCONDUCT
+            InputStrength: MEDIUM
+            OutputStrength: MEDIUM
+          - Type: PROMPT_ATTACK
+            InputStrength: HIGH
+            OutputStrength: NONE
+
+      SensitiveInformationPolicyConfig:
+        PiiEntitiesConfig:
+          # Personal data: masked, so a useful summary is still possible.
+          - Type: NAME
+            Action: ANONYMIZE
+            InputEnabled: true
+            InputAction: ANONYMIZE
+            OutputEnabled: true
+            OutputAction: ANONYMIZE
+          - Type: EMAIL
+            Action: ANONYMIZE
+            InputEnabled: true
+            InputAction: ANONYMIZE
+            OutputEnabled: true
+            OutputAction: ANONYMIZE
+          - Type: PHONE
+            Action: ANONYMIZE
+            InputEnabled: true
+            InputAction: ANONYMIZE
+            OutputEnabled: true
+            OutputAction: ANONYMIZE
+          - Type: ADDRESS
+            Action: ANONYMIZE
+            InputEnabled: true
+            InputAction: ANONYMIZE
+            OutputEnabled: true
+            OutputAction: ANONYMIZE
+          - Type: USERNAME
+            Action: ANONYMIZE
+            InputEnabled: true
+            InputAction: ANONYMIZE
+            OutputEnabled: true
+            OutputAction: ANONYMIZE
+          # Credentials: blocked outright.
+          - Type: PASSWORD
+            Action: BLOCK
+            InputEnabled: true
+            InputAction: BLOCK
+            OutputEnabled: true
+            OutputAction: BLOCK
+          - Type: AWS_ACCESS_KEY
+            Action: BLOCK
+            InputEnabled: true
+            InputAction: BLOCK
+            OutputEnabled: true
+            OutputAction: BLOCK
+          - Type: AWS_SECRET_KEY
+            Action: BLOCK
+            InputEnabled: true
+            InputAction: BLOCK
+            OutputEnabled: true
+            OutputAction: BLOCK
+          - Type: CREDIT_DEBIT_CARD_NUMBER
+            Action: BLOCK
+            InputEnabled: true
+            InputAction: BLOCK
+            OutputEnabled: true
+            OutputAction: BLOCK
+
+  TicketGuardrailVersion:
+    Type: AWS::Bedrock::GuardrailVersion
+    Properties:
+      Description: !Sub "IT ticket guardrail policy revision ${PolicyRevision}"
+      GuardrailIdentifier: !GetAtt TicketGuardrail.GuardrailId
+
+Outputs:
+  GuardrailId:
+    Value: !GetAtt TicketGuardrail.GuardrailId
+  GuardrailVersion:
+    Value: !GetAtt TicketGuardrailVersion.Version

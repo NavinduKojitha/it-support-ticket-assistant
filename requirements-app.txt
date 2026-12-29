@@ -1,0 +1,3 @@
+# Needed only to run the live assistant (src/ticket_assistant.py) and its API-shape tests.
+# The training and serving containers use requirements.txt only.
+boto3==1.45.9
