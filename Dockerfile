@@ -5,7 +5,7 @@ RUN python -m pip install --no-cache-dir -r requirements.txt
 ENV PYTHONUNBUFFERED=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 
 FROM base AS training
-COPY src/train.py src/dataset.py src/evaluate.py src/quality_gate.py ./
+COPY src/train.py src/dataset.py src/evaluate.py src/quality_gate.py src/action.py ./
 ENV WORKSHOP_TRAIN_PATH=/opt/ml/input/data/train/train.csv \
     WORKSHOP_VALIDATION_PATH=/opt/ml/input/data/validation/validation.csv \
     WORKSHOP_MODEL_DIR=/opt/ml/model
