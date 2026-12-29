@@ -1,0 +1,64 @@
+digraph architecture {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=13, pad=0.3, nodesep=0.35, ranksep=0.45, newrank=true,
+         label="IT Support Ticket Assistant - architecture (AWS, us-east-1)", labelloc=t, fontsize=18];
+  node  [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, fillcolor="#FFFFFF", color="#5B6770", penwidth=1.2];
+  edge  [fontname="DejaVu Sans", fontsize=9, color="#4A4A4A", arrowsize=0.7];
+
+  subgraph cluster_runtime {
+    label="2. Ticket handling (runtime)"; style="rounded,filled"; fillcolor="#F4F9F1"; color="#9CC59A"; fontsize=13;
+
+    ticket  [label="Employee ticket", shape=note, fillcolor="#FFFFFF"];
+    screenn [label="Ticket assistant\n1. input validation\n2. local screening:\nmask PII, detect secrets", fillcolor="#FFFFFF", penwidth=1.6];
+    secret  [label="Secret found\n-> not sent to the model\n-> ask user to rotate it", fillcolor="#FDECEA", color="#C0392B"];
+    classify[label="Classify: calls the approved\nSageMaker endpoint from part 1\n(IAM / SigV4-authenticated\nInvokeEndpoint)", fillcolor="#E3F2FD"];
+    route   [label="Routing policy\nscore < 0.40 or models disagree\n-> manual triage", fillcolor="#FFF8E1"];
+    bedrock [label="Amazon Bedrock\nConverse API (Nova Lite)\n+ Guardrail on input & output:\nPII mask, credentials block,\nharmful content, prompt attack", fillcolor="#F3E5F5", penwidth=1.6];
+    validate[label="Output validation\nJSON schema, allowed values,\nword limits, no PII / links /\ncredential requests", fillcolor="#FFFFFF"];
+    fallback[label="Fallback\nsummary unavailable / withheld\nticket kept for manual handling", fillcolor="#FDECEA", color="#C0392B"];
+    staff   [label="Helpdesk staff\nreview + confirm routing", shape=ellipse, fillcolor="#E8F5E9"];
+
+    ticket -> screenn;
+    screenn -> classify [label="masked text"];
+    screenn -> bedrock [label="masked text"];
+    screenn -> secret [style=dashed, color="#C0392B"];
+    classify -> route -> staff;
+    bedrock -> validate [label="model JSON"];
+    validate -> staff [label="summary + handover"];
+    bedrock -> fallback [style=dashed, color="#C0392B", label="guardrail intervened\ntimeout / error"];
+    validate -> fallback [style=dashed, color="#C0392B", label="invalid"];
+    fallback -> staff [style=dashed];
+    secret -> staff [style=dashed];
+  }
+
+  subgraph cluster_release {
+    label="1. Model release (MLOps)"; style="rounded,filled"; fillcolor="#EEF4FB"; color="#8FB3D9"; fontsize=13;
+
+    dev      [label="Engineer\nscripts/deploy.sh", fillcolor="#FFFFFF"];
+    s3       [label="Amazon S3\ntrain / validation / test CSV\n(fixed splits, hashed)", fillcolor="#E8F5E9"];
+    ecr      [label="Amazon ECR\ntraining + serving images", fillcolor="#E8F5E9"];
+
+    subgraph cluster_pipeline {
+      label="SageMaker Pipeline"; style="rounded,dashed"; color="#5B8DC9"; fillcolor="#F7FAFE";
+      train    [label="Train\nTF-IDF + logistic regression\n(train + validation only)"];
+      evaluate [label="Evaluate\nheld-out test.csv\nmacro recall, confusion matrix"];
+      gate     [label="Gate\nmacro recall >= 0.80?", shape=diamond, style="filled", fillcolor="#FFF8E1"];
+      fail     [label="Fail step\nNOT registered", fillcolor="#FDECEA", color="#C0392B"];
+    }
+
+    registry [label="SageMaker Model Registry\nversioned package\nPendingManualApproval", fillcolor="#FFF8E1"];
+    approve  [label="Human approval\n(ML engineer)", shape=ellipse, fillcolor="#FFFFFF"];
+    gha      [label="GitHub Actions\nseparate deploy workflow\nOIDC role, no stored keys", fillcolor="#F3E5F5"];
+    endpoint [label="SageMaker real-time endpoint\nblue/green update\nCloudWatch latency alarm\n-> automatic rollback\n(used by part 2)", fillcolor="#E3F2FD", color="#1F5FA8", penwidth=1.8];
+
+    dev -> s3; dev -> ecr;
+    s3 -> train; ecr -> train;
+    train -> evaluate -> gate;
+    gate -> fail [label="no"];
+    gate -> registry [label="yes"];
+    registry -> approve -> gha [label="approved ARN"];
+    gha -> endpoint [label="CloudFormation"];
+  }
+
+  { rank=same; dev; ticket; }
+  ticket -> dev [style=invis];
+}
