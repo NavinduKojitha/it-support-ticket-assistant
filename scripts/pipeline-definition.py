@@ -1,6 +1,7 @@
 """Emit the SageMaker Pipelines definition for one workshop release."""
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -13,7 +14,24 @@ from quality_gate import MINIMUM_MACRO_RECALL, METRIC_PATH
     package_group, version, training_type, evaluation_type, serving_type,
 ) = sys.argv[1:]
 
-model_uri = {"Get": "Steps.TrainModel.ModelArtifacts.S3ModelArtifacts"}
+# "training" uses a SageMaker training job (the workshop default). "processing"
+# runs the same training container as a SageMaker processing job instead. New
+# accounts often have a training-job instance quota of 0 but a processing quota
+# of 4 for ml.t3.medium, so "processing" works without a quota increase.
+TRAINING_STEP = os.getenv("WORKSHOP_TRAINING_STEP", "training")
+if TRAINING_STEP not in ("training", "processing"):
+    raise SystemExit("WORKSHOP_TRAINING_STEP must be 'training' or 'processing'")
+
+model_output_prefix = {
+    "Std:Join": {
+        "On": "/",
+        "Values": [f"s3://{bucket}/training-output", {"Get": "Execution.PipelineExecutionId"}, "model"],
+    }
+}
+if TRAINING_STEP == "training":
+    model_uri = {"Get": "Steps.TrainModel.ModelArtifacts.S3ModelArtifacts"}
+else:
+    model_uri = {"Std:Join": {"On": "/", "Values": [*model_output_prefix["Std:Join"]["Values"], "model.tar.gz"]}}
 report_prefix = {
     "Std:Join": {
         "On": "/",
@@ -61,6 +79,43 @@ def processing_input(name, uri):
             "S3DataType": "S3Prefix",
             "S3InputMode": "File",
             "S3DataDistributionType": "FullyReplicated",
+        },
+    }
+
+
+if TRAINING_STEP == "processing":
+    training = {
+        "Name": "TrainModel",
+        "Type": "Processing",
+        "Arguments": {
+            "RoleArn": job_role,
+            "AppSpecification": {
+                "ImageUri": training_image,
+                "ContainerEntrypoint": ["python", "/opt/program/train.py"],
+            },
+            "Environment": {
+                "WORKSHOP_MODEL_VERSION": version,
+                "WORKSHOP_TRAIN_PATH": "/opt/ml/processing/train/train.csv",
+                "WORKSHOP_VALIDATION_PATH": "/opt/ml/processing/validation/validation.csv",
+                "WORKSHOP_MODEL_DIR": "/opt/ml/processing/model",
+                "WORKSHOP_PACKAGE_MODEL": "1",
+            },
+            "ProcessingInputs": [
+                processing_input(split, f"{dataset_uri.rstrip('/')}/{split}.csv") for split in ("train", "validation")
+            ],
+            "ProcessingResources": {
+                "ClusterConfig": {"InstanceCount": 1, "InstanceType": training_type, "VolumeSizeInGB": 10}
+            },
+            "ProcessingOutputConfig": {"Outputs": [{
+                "OutputName": "model",
+                "S3Output": {
+                    "S3Uri": model_output_prefix,
+                    "LocalPath": "/opt/ml/processing/model",
+                    "S3UploadMode": "EndOfJob",
+                },
+            }]},
+            "NetworkConfig": {"EnableNetworkIsolation": True},
+            "StoppingCondition": {"MaxRuntimeInSeconds": 900},
         },
     }
 
@@ -149,5 +204,5 @@ print(json.dumps({
         "DefaultValue": MINIMUM_MACRO_RECALL,
         "Description": "Minimum held-out macro recall over account, hardware, network and software.",
     }],
-    "Steps": [training, evaluation, gate],
+    "Steps": [training, {**evaluation, "DependsOn": ["TrainModel"]} if TRAINING_STEP == "processing" else evaluation, gate],
 }, indent=2))
