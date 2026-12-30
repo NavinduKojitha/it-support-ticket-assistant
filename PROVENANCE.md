@@ -57,5 +57,9 @@ Added for the foundation model part of this assessment:
 - `scripts/deploy.sh` and `scripts/setup-github-iam.sh`: AWS_PROFILE made
   optional so they run in AWS CloudShell.
 
-The dataset and adaptations were prepared with AI assistance. The project owner
-should review them and follow the course's disclosure requirements.
+## Use of AI tools
+
+I (Balasooriya N.K., 268314M) used AI assistants (ChatGPT/Codex and Claude) to
+help draft the synthetic dataset, code changes and documentation listed above.
+I reviewed the outputs, ran the tests, and ran the pipeline and deployment in my
+own AWS account. I approved the model release myself and recorded the demo.
