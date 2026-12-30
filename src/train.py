@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import tarfile
 from pathlib import Path
 
 import joblib
@@ -74,6 +75,11 @@ def train(train_path, validation_path, model_dir, version, *, failure_demo=False
     (model_dir / "metadata.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
     (model_dir / "routing-policy.json").write_text(json.dumps(policy, indent=2) + "\n", encoding="utf-8")
     (model_dir / "model-version.txt").write_text(version + "\n", encoding="utf-8")
+    if os.getenv("WORKSHOP_PACKAGE_MODEL") == "1":
+        # A SageMaker training job tars /opt/ml/model itself; a processing job does not.
+        with tarfile.open(model_dir / "model.tar.gz", "w:gz") as archive:
+            for name in ("complaint_classifier.joblib", "model-version.txt", "metadata.json", "routing-policy.json"):
+                archive.add(model_dir / name, arcname=name)
     return metadata
 
 
