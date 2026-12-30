@@ -1,0 +1,8 @@
+== 1. Authenticated inference (IAM SigV4 via AWS CLI), endpoint it-support-ticket-assistant, ap-south-1
+{"message":"My VPN connects successfully but internal websites are unreachable. Public websites work normally."}
+ ->
+{"category": "network", "score": 0.41540382063868697, "modelVersion": "tickets-v1", "routing": {"simulatedAction": "suggest_route_for_staff_review", "queue": "network", "modelVersion": "tickets-v1", "staffConfirmationRequired": true, "effectiveMinimumScore": 0.4}}
+
+== 2. Same request WITHOUT credentials (plain HTTPS, no SigV4)
+HTTP 403
+{"message":"Missing Authentication Token"}

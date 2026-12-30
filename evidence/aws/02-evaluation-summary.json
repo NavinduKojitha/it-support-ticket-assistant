@@ -1,0 +1,16 @@
+{
+ "source": "s3://<artifact-bucket>/evaluation-output/x4glvxu5yl7x/evaluation.json (SageMaker pipeline execution x4glvxu5yl7x, ap-south-1, 2026-12-30)",
+ "modelVersion": "tickets-v1",
+ "test_count": 30,
+ "class_support": {"account": 8, "hardware": 8, "network": 7, "software": 7},
+ "accuracy": 0.9333333333333333,
+ "macro_recall": 0.9285714285714286,
+ "gate": "macro_recall >= 0.80 -> passed; registered as model package version 1 (PendingManualApproval)",
+ "per_class": {
+  "account": {"precision": 0.8888888888888888, "recall": 1.0, "f1-score": 0.9411764705882353},
+  "hardware": {"precision": 0.8888888888888888, "recall": 1.0, "f1-score": 0.9411764705882353},
+  "network": {"precision": 1.0, "recall": 0.7142857142857143, "f1-score": 0.8333333333333334},
+  "software": {"precision": 1.0, "recall": 1.0, "f1-score": 1.0}
+ },
+ "confusion_matrix_rows_true_cols_pred_order_account_hardware_network_software": [[8,0,0,0],[0,8,0,0],[1,1,5,0],[0,0,0,7]]
+}
