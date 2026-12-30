@@ -1,6 +1,6 @@
 # AWS runbook (AWS CloudShell, no local tools needed)
 
-Region: **us-east-1**. Everything runs in AWS CloudShell in the AWS Console,
+Region: **ap-south-1 (Mumbai)**, the only Region a new Free plan account can use. Everything runs in AWS CloudShell in the AWS Console,
 so no AWS CLI or Docker is needed on your own computer. Expected cost on a new
 account: a few US dollars, covered by Free Tier credits. **Run the clean-up
 at the end.**
@@ -12,9 +12,17 @@ Take a screenshot at every step marked 📸. These are the evidence for marking.
 ```bash
 git clone https://github.com/<your-user>/it-support-ticket-assistant.git
 cd it-support-ticket-assistant
-export AWS_REGION=us-east-1
+export AWS_REGION=ap-south-1
 export WORKSHOP_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
 export WORKSHOP_STACK=it-support-ticket-assistant
+# New accounts have a training-job quota of 0 for every instance type, but a
+# processing-job quota of 4 for ml.t3.medium, so train with a processing job.
+export WORKSHOP_TRAINING_STEP=processing
+export WORKSHOP_TRAINING_INSTANCE_TYPE=ml.t3.medium
+export WORKSHOP_EVALUATION_INSTANCE_TYPE=ml.t3.medium
+export WORKSHOP_INSTANCE_TYPE=ml.t2.medium
+# On-demand Llama 3 is legacy in ap-south-1; Nova Lite via the APAC profile works.
+export BEDROCK_MODEL_ID=apac.amazon.nova-lite-v1:0
 docker buildx version || {   # add buildx if CloudShell does not have it
   mkdir -p ~/.docker/cli-plugins
   curl -sSL -o ~/.docker/cli-plugins/docker-buildx \
@@ -88,8 +96,8 @@ python3 src/ticket_assistant.py events/ticket-abusive.json       # guardrail
 python3 src/ticket_assistant.py events/complaint.json --simulate-fm-outage  # fallback
 ```
 
-If Bedrock says the model is not enabled, open Bedrock → Model access and
-enable *Amazon Nova Lite*, or set `BEDROCK_MODEL_ID` to an enabled model.
+If Bedrock says the model is not available, list the inference profiles with
+`aws bedrock list-inference-profiles` and set `BEDROCK_MODEL_ID` to one that answers.
 
 📸 Each output, and Bedrock → Guardrails → the guardrail's policies.
 
