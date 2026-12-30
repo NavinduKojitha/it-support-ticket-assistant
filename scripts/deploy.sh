@@ -77,7 +77,8 @@ python3 scripts/pipeline-definition.py "$bucket" "$data_uri" "$training_image" \
   "${WORKSHOP_TRAINING_INSTANCE_TYPE:-ml.t3.large}" \
   "${WORKSHOP_EVALUATION_INSTANCE_TYPE:-ml.t3.medium}" \
   "${WORKSHOP_INSTANCE_TYPE:-ml.t2.medium}" > "$definition"
-definition_digest=$(shasum -a 256 "$definition" | cut -d ' ' -f 1)
+if command -v sha256sum >/dev/null; then sha256() { sha256sum "$1"; }; else sha256() { shasum -a 256 "$1"; }; fi
+definition_digest=$(sha256 "$definition" | cut -d ' ' -f 1)
 definition_key="pipelines/$version/$definition_digest.json"
 for split in train validation test; do
   aws s3 cp "data/tickets/$split.csv" "$data_uri/$split.csv"
